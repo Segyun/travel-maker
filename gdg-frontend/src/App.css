@@ -230,8 +230,8 @@
 .welcome-next,
 .round-next {
   position: absolute;
-  top: 768px;
-  left: 323px;
+  right: 21px;
+  bottom: max(35px, env(safe-area-inset-bottom));
   width: 49px;
   height: 49px;
   padding: 0;
@@ -259,8 +259,8 @@
 
 .round-next {
   position: absolute;
-  top: 768px;
-  left: 323px;
+  right: 21px;
+  bottom: max(35px, env(safe-area-inset-bottom));
   width: 49px;
   height: 49px;
   padding: 0;
@@ -307,7 +307,7 @@
 .slide-dots { position: absolute; top: 597px; left: 167px; width: 60px; display: flex; gap: 6px; }
 .slide-dots i { width: 8px; height: 8px; border-radius: 4px; background: #d9d9d9; }
 .slide-dots i.active { width: 32px; background: #a064dd; }
-.quiz-start { position: absolute; top: 767px; right: 21px; width: 120px; height: 50px; border: 0; border-radius: 100px; color: white; background: #a064dd; font-size: 16px; font-weight: 600; cursor: pointer; }
+.quiz-start { position: absolute; right: 21px; bottom: max(35px, env(safe-area-inset-bottom)); width: 120px; height: 50px; border: 0; border-radius: 100px; color: white; background: #a064dd; font-size: 16px; font-weight: 600; cursor: pointer; }
 
 .loading-screen { display: flex; flex-direction: column; align-items: center; padding-top: 298px; }
 .loading-logo-wrap { width: 163px; height: 162px; display: grid; place-items: center; animation: loading-pulse 1.2s ease-in-out infinite; }
