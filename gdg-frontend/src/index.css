@@ -11,7 +11,9 @@ body,
 }
 
 body {
+  min-height: 100vh;
   min-height: 100dvh;
+  overflow-x: hidden;
   font-family: Inter, Pretendard, "Noto Sans KR", Arial, sans-serif;
   background: #ece9ef;
   -webkit-font-smoothing: antialiased;
