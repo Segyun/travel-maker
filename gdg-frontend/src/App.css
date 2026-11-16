@@ -7,8 +7,9 @@
 }
 
 .app-viewport {
-  min-height: 100vh;
-  min-height: 100dvh;
+  width: 100%;
+  height: var(--app-height, 100vh);
+  min-height: 0;
   display: grid;
   place-items: center;
   background: #ece9ef;
@@ -17,8 +18,7 @@
 .phone-screen {
   position: relative;
   width: min(100vw, var(--screen-width));
-  height: min(100vh, var(--screen-height));
-  height: min(100dvh, var(--screen-height));
+  height: min(var(--app-height, 100vh), var(--screen-height));
   min-height: 0;
   overflow: hidden;
   animation: page-enter 1100ms cubic-bezier(.22, .61, .36, 1) both;
@@ -231,7 +231,7 @@
 .round-next {
   position: absolute;
   right: 21px;
-  bottom: max(35px, env(safe-area-inset-bottom));
+  bottom: max(35px, calc(env(safe-area-inset-bottom, 0px) + 12px));
   width: 49px;
   height: 49px;
   padding: 0;
@@ -260,7 +260,7 @@
 .round-next {
   position: absolute;
   right: 21px;
-  bottom: max(35px, env(safe-area-inset-bottom));
+  bottom: max(35px, calc(env(safe-area-inset-bottom, 0px) + 12px));
   width: 49px;
   height: 49px;
   padding: 0;
@@ -290,7 +290,7 @@
 .detail-intro-icon { position: absolute; top: 184px; left: 50%; width: 202px; height: 202px; transform: translateX(-50%); object-fit: contain; }
 .detail-intro-screen h1 { position: absolute; top: 426px; left: 0; width: 100%; margin: 0; font-size: 27px; font-weight: 700; line-height: 36px; }
 .detail-intro-screen p { position: absolute; top: 495px; left: 0; width: 100%; margin: 0; font-size: 16px; line-height: 22px; }
-.detail-intro-action { position: absolute; right: 24px; bottom: 34px; left: 24px; height: 51px; border: 0; border-radius: 26px; color: white; background: #a064dd; box-shadow: 0 2px 4px rgb(76 29 117 / 20%); font-size: 16px; font-weight: 500; cursor: pointer; }
+.detail-intro-action { position: absolute; right: 24px; bottom: max(34px, calc(env(safe-area-inset-bottom, 0px) + 12px)); left: 24px; height: 51px; border: 0; border-radius: 26px; color: white; background: #a064dd; box-shadow: 0 2px 4px rgb(76 29 117 / 20%); font-size: 16px; font-weight: 500; cursor: pointer; }
 .detail-intro-action:focus-visible { outline: 3px solid rgb(160 100 221 / 30%); outline-offset: 3px; }
 
 .intro-image {
@@ -307,7 +307,7 @@
 .slide-dots { position: absolute; top: 597px; left: 167px; width: 60px; display: flex; gap: 6px; }
 .slide-dots i { width: 8px; height: 8px; border-radius: 4px; background: #d9d9d9; }
 .slide-dots i.active { width: 32px; background: #a064dd; }
-.quiz-start { position: absolute; right: 21px; bottom: max(35px, env(safe-area-inset-bottom)); width: 120px; height: 50px; border: 0; border-radius: 100px; color: white; background: #a064dd; font-size: 16px; font-weight: 600; cursor: pointer; }
+.quiz-start { position: absolute; right: 21px; bottom: max(35px, calc(env(safe-area-inset-bottom, 0px) + 12px)); width: 120px; height: 50px; border: 0; border-radius: 100px; color: white; background: #a064dd; font-size: 16px; font-weight: 600; cursor: pointer; }
 
 .loading-screen { display: flex; flex-direction: column; align-items: center; padding-top: 298px; }
 .loading-logo-wrap { width: 163px; height: 162px; display: grid; place-items: center; animation: loading-pulse 1.2s ease-in-out infinite; }
@@ -328,7 +328,7 @@
 .quiz-art { display: block; width: 100%; height: 186px; border: 3px solid transparent; border-radius: 15px; object-fit: cover; transition: border-color 180ms ease, box-shadow 180ms ease; }
 .quiz-card.selected .quiz-art { border-color: #a064dd; box-shadow: 0 3px 12px rgb(160 100 221 / 25%); }
 .quiz-card strong { display: grid; height: 21px; place-items: end center; color: #222; font-size: 12px; font-weight: 500; }
-.quiz-actions { position: absolute; right: 16px; bottom: 35px; left: 16px; display: flex; gap: 17px; }
+.quiz-actions { position: absolute; z-index: 5; right: 16px; bottom: max(35px, calc(env(safe-area-inset-bottom, 0px) + 12px)); left: 16px; display: flex; gap: 17px; }
 .quiz-actions button { width: 50%; height: 50px; border-radius: 25px; font-size: 16px; font-weight: 600; cursor: pointer; }
 .secondary-action { border: 2px solid #a064dd; color: #a064dd; background: white; }
 .primary-action, .wide-action { border: 0; color: white; background: #a064dd; }
@@ -356,17 +356,17 @@
 .days button.range-start.range-end,
 .days button.single-date { border-radius: 999px; }
 .date-range { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.calendar-confirm { right: 24px; bottom: 34px; left: 24px; }
+.calendar-confirm { right: 24px; bottom: max(34px, calc(env(safe-area-inset-bottom, 0px) + 12px)); left: 24px; }
 
 .calendar-confirm-screen { text-align: center; }
 .calendar-confirm-screen > img { position: absolute; top: 225px; left: 50%; width: 202px; height: 138px; transform: translateX(-50%); object-fit: contain; }
 .calendar-confirm-screen h1 { position: absolute; top: 425px; left: 0; width: 100%; margin: 0; font-size: 27px; font-weight: 700; line-height: 36px; letter-spacing: -.8px; }
 .calendar-confirm-screen > p { position: absolute; top: 609px; left: 0; width: 100%; margin: 0; color: #a064dd; font-size: 16px; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 11px; }
-.calendar-confirm-actions { position: absolute; right: 24px; bottom: 34px; left: 24px; display: grid; gap: 13px; }
+.calendar-confirm-actions { position: absolute; right: 24px; bottom: max(34px, calc(env(safe-area-inset-bottom, 0px) + 12px)); left: 24px; display: grid; gap: 13px; }
 .calendar-confirm-actions button { height: 51px; border-radius: 26px; font-size: 16px; font-weight: 500; cursor: pointer; }
 .calendar-edit { border: 2px solid #a064dd; color: #a064dd; background: white; }
 .calendar-next { border: 0; color: white; background: #a064dd; box-shadow: 0 2px 4px rgb(76 29 117 / 20%); }
-.wide-action { position: absolute; right: 24px; bottom: 35px; left: 24px; height: 50px; border-radius: 25px; font-size: 16px; font-weight: 600; cursor: pointer; }
+.wide-action { position: absolute; right: 24px; bottom: max(35px, calc(env(safe-area-inset-bottom, 0px) + 12px)); left: 24px; height: 50px; border-radius: 25px; font-size: 16px; font-weight: 600; cursor: pointer; }
 .wide-action:disabled { opacity: .4; cursor: not-allowed; }
 
 .choice-screen { padding: 175px 24px 35px; text-align: center; }
@@ -379,13 +379,13 @@
 .companion-screen h1 { position: absolute; top: 426px; left: 0; width: 100%; font-size: 27px; font-weight: 700; line-height: 36px; letter-spacing: -.8px; }
 .companion-screen .choice-pills { position: absolute; top: 548px; left: 40px; width: 312px; margin: 0; gap: 20px 6px; }
 .companion-screen .choice-pills button { min-width: 100px; height: 32px; padding: 0 17px; border: 2px solid #a064dd; border-radius: 18px; font-size: 16px; cursor: pointer; }
-.companion-screen .wide-action { right: 24px; bottom: 34px; left: 24px; }
+.companion-screen .wide-action { right: 24px; bottom: max(34px, calc(env(safe-area-inset-bottom, 0px) + 12px)); left: 24px; }
 .transport-screen { padding: 0 24px 34px; }
 .transport-icon { position: absolute; top: 179px; left: 50%; width: 230px; height: 185px; transform: translateX(-50%); object-fit: contain; }
 .transport-screen h1 { position: absolute; top: 426px; left: 0; width: 100%; font-size: 27px; font-weight: 700; line-height: 40px; letter-spacing: -.8px; }
 .transport-screen .choice-pills { position: absolute; top: 548px; left: 40px; width: 312px; margin: 0; gap: 20px 6px; }
 .transport-screen .choice-pills button { min-width: 100px; height: 32px; padding: 0 17px; border: 2px solid #a064dd; border-radius: 18px; font-size: 16px; cursor: pointer; }
-.transport-screen .wide-action { right: 24px; bottom: 34px; left: 24px; }
+.transport-screen .wide-action { right: 24px; bottom: max(34px, calc(env(safe-area-inset-bottom, 0px) + 12px)); left: 24px; }
 .complete-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 .complete-logo { width: 126px; height: 128px; object-fit: contain; }
 .complete-screen h1 { margin: 36px 0 18px; font-size: 27px; }
@@ -472,13 +472,13 @@
   .round-next {
     top: auto;
     right: 21px;
-    bottom: max(clamp(24px, 4.1dvh, 35px), env(safe-area-inset-bottom));
+    bottom: max(clamp(24px, 4.1dvh, 35px), calc(env(safe-area-inset-bottom, 0px) + 12px));
     left: auto;
   }
 
   .quiz-start {
     top: auto;
-    bottom: max(clamp(24px, 4.1dvh, 35px), env(safe-area-inset-bottom));
+    bottom: max(clamp(24px, 4.1dvh, 35px), calc(env(safe-area-inset-bottom, 0px) + 12px));
   }
 }
 
