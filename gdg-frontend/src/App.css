@@ -21,8 +21,6 @@
   width: var(--screen-width);
   height: var(--screen-height);
   flex: 0 0 auto;
-  transform: scale(var(--app-scale, 1));
-  transform-origin: center;
 }
 
 .phone-screen {
@@ -451,5 +449,50 @@
   .transition-logo-purple,
   .transition-logo-white {
     animation-duration: 1ms;
+  }
+}
+
+@media (max-width: 767px) {
+  .app-viewport {
+    min-height: var(--app-height, 100dvh);
+    height: auto;
+    place-items: start center;
+    overflow: visible;
+  }
+
+  .phone-frame {
+    width: 100%;
+    height: auto;
+    min-height: max(var(--screen-height), var(--app-height, 100dvh));
+  }
+
+  .phone-screen {
+    width: 100%;
+    height: auto;
+    min-height: max(var(--screen-height), var(--app-height, 100dvh));
+    overflow-x: hidden;
+    overflow-y: visible;
+  }
+
+  .intro-image {
+    width: 100%;
+  }
+
+  .intro-copy {
+    right: 21px;
+    left: 21px;
+    width: auto;
+  }
+
+  .slide-dots {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .companion-screen .choice-pills,
+  .transport-screen .choice-pills {
+    right: 24px;
+    left: 24px;
+    width: auto;
   }
 }
