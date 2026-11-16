@@ -468,11 +468,17 @@
     top: clamp(440px, 63.26dvh, 539px);
   }
 
-  .welcome-next {
+  .welcome-next,
+  .round-next {
     top: auto;
     right: 21px;
     bottom: max(clamp(24px, 4.1dvh, 35px), env(safe-area-inset-bottom));
     left: auto;
+  }
+
+  .quiz-start {
+    top: auto;
+    bottom: max(clamp(24px, 4.1dvh, 35px), env(safe-area-inset-bottom));
   }
 }
 
