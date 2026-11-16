@@ -8,8 +8,7 @@
 
 .app-viewport {
   width: 100%;
-  height: var(--app-height, 100vh);
-  min-height: 0;
+  min-height: max(var(--app-height, 100vh), var(--screen-height));
   display: grid;
   place-items: center;
   background: #ece9ef;
@@ -18,8 +17,8 @@
 .phone-screen {
   position: relative;
   width: min(100vw, var(--screen-width));
-  height: min(var(--app-height, 100vh), var(--screen-height));
-  min-height: 0;
+  height: var(--screen-height);
+  flex: 0 0 var(--screen-height);
   overflow: hidden;
   animation: page-enter 1100ms cubic-bezier(.22, .61, .36, 1) both;
   will-change: transform, opacity;
@@ -432,81 +431,6 @@
 @keyframes white-logo-in {
   0%, 32% { opacity: 0; }
   72%, 100% { opacity: 1; }
-}
-
-@media (max-height: 851px) {
-  .transition-logo {
-    animation-name: logo-to-login-compact;
-  }
-
-  .brand-block {
-    top: clamp(215px, 32.28dvh, 275px);
-  }
-
-  .japan-landscape {
-    top: clamp(422px, 63.26dvh, 539px);
-  }
-
-  .google-login {
-    top: auto;
-    bottom: max(clamp(24px, 6.92dvh, 59px), env(safe-area-inset-bottom));
-  }
-
-  .welcome-greeting {
-    top: clamp(135px, 20.89dvh, 178px);
-  }
-
-  .welcome-question {
-    top: clamp(180px, 26.64dvh, 227px);
-  }
-
-  .welcome-description {
-    top: clamp(285px, 40.96dvh, 349px);
-  }
-
-  .welcome-landscape {
-    top: clamp(440px, 63.26dvh, 539px);
-  }
-
-  .welcome-next,
-  .round-next {
-    top: auto;
-    right: 21px;
-    bottom: max(clamp(24px, 4.1dvh, 35px), calc(env(safe-area-inset-bottom, 0px) + 12px));
-    left: auto;
-  }
-
-  .quiz-start {
-    top: auto;
-    bottom: max(clamp(24px, 4.1dvh, 35px), calc(env(safe-area-inset-bottom, 0px) + 12px));
-  }
-}
-
-@media (max-height: 600px) {
-  .brand-block {
-    top: clamp(92px, 18dvh, 140px);
-  }
-
-  .brand-block h1 {
-    margin: 18px 0 10px;
-  }
-
-  .japan-landscape {
-    top: clamp(300px, 56dvh, 350px);
-  }
-}
-
-@keyframes logo-to-login-compact {
-  from {
-    top: calc(50% - 65px);
-    width: 128px;
-    height: 130px;
-  }
-  to {
-    top: clamp(215px, 32.28dvh, 275px);
-    width: 80px;
-    height: 81px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
