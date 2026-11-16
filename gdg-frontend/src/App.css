@@ -8,15 +8,26 @@
 
 .app-viewport {
   width: 100%;
-  min-height: max(var(--app-height, 100vh), var(--screen-height));
+  height: var(--app-height, 100dvh);
+  min-height: 0;
   display: grid;
   place-items: center;
+  overflow: hidden;
   background: #ece9ef;
+}
+
+.phone-frame {
+  position: relative;
+  width: var(--screen-width);
+  height: var(--screen-height);
+  flex: 0 0 auto;
+  transform: scale(var(--app-scale, 1));
+  transform-origin: center;
 }
 
 .phone-screen {
   position: relative;
-  width: min(100vw, var(--screen-width));
+  width: var(--screen-width);
   height: var(--screen-height);
   flex: 0 0 var(--screen-height);
   overflow: hidden;

@@ -89,6 +89,10 @@ function TravelMakerLogo({ variant, className }) {
   return <img className={className} src={variant === "white" ? logoWhite : logoPurple} alt="Travel Maker" />;
 }
 
+function ScreenFrame({ children }) {
+  return <div className="app-viewport"><div className="phone-frame">{children}</div></div>;
+}
+
 function RoundNext({ onClick, label = "다음 화면" }) {
   return <button className="round-next" type="button" onClick={onClick} aria-label={label}>→</button>;
 }
@@ -327,19 +331,19 @@ function App() {
     window.setTimeout(() => setScreen(next), 900);
   };
 
-  if (screen === "splash") return <div className="app-viewport"><SplashScreen /></div>;
-  if (screen === "transition") return <div className="app-viewport"><LogoTransitionScreen /></div>;
-  if (screen === "login") return <div className="app-viewport"><LoginScreen onContinue={() => setScreen("welcome")} /></div>;
-  if (screen === "welcome") return <div className="app-viewport"><WelcomeScreen onNext={() => setScreen("intro")} /></div>;
-  if (screen === "intro") return <div className="app-viewport"><IntroScreen key={`intro-${intro}`} index={intro} onNext={() => intro < 2 ? setIntro(intro + 1) : showLoadingThen("quiz")} /></div>;
-  if (screen === "loading") return <div className="app-viewport"><LoadingScreen /></div>;
-  if (screen === "quiz") return <div className="app-viewport"><QuizScreen key={`quiz-${quizStep}`} step={quizStep} selected={quizSelections[quizStep]} onSelect={(value) => setQuizSelections({ ...quizSelections, [quizStep]: value })} onLogin={() => { setQuizStep(0); setScreen("login"); }} onPrevious={() => setQuizStep((current) => Math.max(0, current - 1))} onNext={() => quizStep < quizQuestions.length - 1 ? setQuizStep(quizStep + 1) : setScreen("detailIntro")} /></div>;
-  if (screen === "detailIntro") return <div className="app-viewport"><DetailIntroScreen onNext={() => setScreen("calendar")} /></div>;
-  if (screen === "calendar") return <div className="app-viewport"><CalendarScreen onNext={(start, end) => { setTripDates({ start, end }); setScreen("calendarConfirm"); }} /></div>;
-  if (screen === "calendarConfirm") return <div className="app-viewport"><CalendarConfirmScreen dates={tripDates} onEdit={() => setScreen("calendar")} onNext={() => setScreen("companion")} /></div>;
-  if (screen === "companion") return <div className="app-viewport"><ChoiceScreen type="companion" onNext={() => setScreen("transport")} /></div>;
-  if (screen === "transport") return <div className="app-viewport"><ChoiceScreen type="transport" onNext={() => showLoadingThen("complete")} /></div>;
-  return <div className="app-viewport"><CompleteScreen /></div>;
+  if (screen === "splash") return <ScreenFrame><SplashScreen /></ScreenFrame>;
+  if (screen === "transition") return <ScreenFrame><LogoTransitionScreen /></ScreenFrame>;
+  if (screen === "login") return <ScreenFrame><LoginScreen onContinue={() => setScreen("welcome")} /></ScreenFrame>;
+  if (screen === "welcome") return <ScreenFrame><WelcomeScreen onNext={() => setScreen("intro")} /></ScreenFrame>;
+  if (screen === "intro") return <ScreenFrame><IntroScreen key={`intro-${intro}`} index={intro} onNext={() => intro < 2 ? setIntro(intro + 1) : showLoadingThen("quiz")} /></ScreenFrame>;
+  if (screen === "loading") return <ScreenFrame><LoadingScreen /></ScreenFrame>;
+  if (screen === "quiz") return <ScreenFrame><QuizScreen key={`quiz-${quizStep}`} step={quizStep} selected={quizSelections[quizStep]} onSelect={(value) => setQuizSelections({ ...quizSelections, [quizStep]: value })} onLogin={() => { setQuizStep(0); setScreen("login"); }} onPrevious={() => setQuizStep((current) => Math.max(0, current - 1))} onNext={() => quizStep < quizQuestions.length - 1 ? setQuizStep(quizStep + 1) : setScreen("detailIntro")} /></ScreenFrame>;
+  if (screen === "detailIntro") return <ScreenFrame><DetailIntroScreen onNext={() => setScreen("calendar")} /></ScreenFrame>;
+  if (screen === "calendar") return <ScreenFrame><CalendarScreen onNext={(start, end) => { setTripDates({ start, end }); setScreen("calendarConfirm"); }} /></ScreenFrame>;
+  if (screen === "calendarConfirm") return <ScreenFrame><CalendarConfirmScreen dates={tripDates} onEdit={() => setScreen("calendar")} onNext={() => setScreen("companion")} /></ScreenFrame>;
+  if (screen === "companion") return <ScreenFrame><ChoiceScreen type="companion" onNext={() => setScreen("transport")} /></ScreenFrame>;
+  if (screen === "transport") return <ScreenFrame><ChoiceScreen type="transport" onNext={() => showLoadingThen("complete")} /></ScreenFrame>;
+  return <ScreenFrame><CompleteScreen /></ScreenFrame>;
 }
 
 export default App;
