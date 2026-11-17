@@ -1,57 +1,60 @@
 import { useEffect, useState } from "react";
 import "./App.css";
 
-import japanLight from "./assets/japan-light.png";
-import japanDark from "./assets/japan-dark.png";
-import logoPurple from "./assets/logo-purple.png";
-import logoWhite from "./assets/logo-white.png";
-import travelMakerTitle from "./assets/travel-maker-title.png";
-import googleLogo from "./assets/google-logo.png";
-import roundNextButton from "./assets/round-next-button.png";
-import onboarding01 from "./assets/onboarding-01.png";
-import onboarding02 from "./assets/onboarding-02.png";
-import onboarding03 from "./assets/onboarding-03.png";
-import loadingIcon from "./assets/loading-icon.png";
-import detailIntroIcon from "./assets/detail-intro-icon.png";
-import calendarConfirmIcon from "./assets/calendar-confirm-icon.png";
-import companionIcon from "./assets/companion-icon.png";
-import transportIcon from "./assets/transport-icon.png";
-import mountainPhoto from "./assets/quiz-mountain.png";
-import campingPhoto from "./assets/quiz-camping.png";
-import beachPhoto from "./assets/quiz-beach.png";
-import cityPhoto from "./assets/quiz-city.png";
-import landmarkPhoto from "./assets/quiz-landmark.png";
-import heritagePhoto from "./assets/quiz-heritage.png";
-import naturePhoto from "./assets/quiz-nature.png";
-import islandPhoto from "./assets/quiz-island.png";
-import exhibitionPhoto from "./assets/quiz-exhibition.png";
-import trekkingPhoto from "./assets/quiz-trekking.png";
-import locationPhoto from "./assets/quiz-location.png";
-import nightViewPhoto from "./assets/quiz-night-view.png";
-import localFoodPhoto from "./assets/quiz-local-food.png";
-import fineDiningPhoto from "./assets/quiz-fine-dining.png";
-import cafePhoto from "./assets/quiz-cafe.png";
-import marketFoodPhoto from "./assets/quiz-market-food.png";
-import localPubPhoto from "./assets/quiz-local-pub.png";
-import wineBarPhoto from "./assets/quiz-wine-bar.png";
-import localRestaurantPhoto from "./assets/quiz-local-restaurant.png";
-import nightMarketPhoto from "./assets/quiz-night-market.png";
-import campgroundPhoto from "./assets/quiz-campground.png";
-import hotelPhoto from "./assets/quiz-hotel.png";
-import guesthousePhoto from "./assets/quiz-guesthouse.png";
-import budgetStayPhoto from "./assets/quiz-budget-stay.png";
-import localFestivalPhoto from "./assets/quiz-local-festival.png";
-import craftPhoto from "./assets/quiz-craft.png";
-import extremeSportsPhoto from "./assets/quiz-extreme-sports.png";
-import farmExperiencePhoto from "./assets/quiz-farm-experience.png";
-import shoppingPhoto from "./assets/quiz-shopping.png";
-import performancePhoto from "./assets/quiz-performance.png";
-import waterPlayPhoto from "./assets/quiz-water-play.png";
-import alleyWalkPhoto from "./assets/quiz-alley-walk.png";
-import meditationPhoto from "./assets/quiz-meditation.png";
-import hotSpringPhoto from "./assets/quiz-hot-spring.png";
-import animalPhoto from "./assets/quiz-animal.png";
-import amusementPhoto from "./assets/quiz-amusement.png";
+const asset = (name) => `${import.meta.env.BASE_URL}assets/${name}.png`;
+const japanLight = asset("japan-light");
+const japanDark = asset("japan-dark");
+const logoPurple = asset("logo-purple");
+const logoWhite = asset("logo-white");
+const travelMakerTitle = asset("travel-maker-title");
+const googleLogo = asset("google-logo");
+const roundNextButton = asset("round-next-button");
+const onboarding01 = asset("onboarding-01");
+const onboarding02 = asset("onboarding-02");
+const onboarding03 = asset("onboarding-03");
+const loadingIcon = asset("loading-icon");
+const detailIntroIcon = asset("detail-intro-icon");
+const calendarConfirmIcon = asset("calendar-confirm-icon");
+const companionIcon = asset("companion-icon");
+const transportIcon = asset("transport-icon");
+
+const quizPhoto = (name) => asset(`quiz-${name}`);
+const mountainPhoto = quizPhoto("mountain");
+const campingPhoto = quizPhoto("camping");
+const beachPhoto = quizPhoto("beach");
+const cityPhoto = quizPhoto("city");
+const landmarkPhoto = quizPhoto("landmark");
+const heritagePhoto = quizPhoto("heritage");
+const naturePhoto = quizPhoto("nature");
+const islandPhoto = quizPhoto("island");
+const exhibitionPhoto = quizPhoto("exhibition");
+const trekkingPhoto = quizPhoto("trekking");
+const locationPhoto = quizPhoto("location");
+const nightViewPhoto = quizPhoto("night-view");
+const localFoodPhoto = quizPhoto("local-food");
+const fineDiningPhoto = quizPhoto("fine-dining");
+const cafePhoto = quizPhoto("cafe");
+const marketFoodPhoto = quizPhoto("market-food");
+const localPubPhoto = quizPhoto("local-pub");
+const wineBarPhoto = quizPhoto("wine-bar");
+const localRestaurantPhoto = quizPhoto("local-restaurant");
+const nightMarketPhoto = quizPhoto("night-market");
+const campgroundPhoto = quizPhoto("campground");
+const hotelPhoto = quizPhoto("hotel");
+const guesthousePhoto = quizPhoto("guesthouse");
+const budgetStayPhoto = quizPhoto("budget-stay");
+const localFestivalPhoto = quizPhoto("local-festival");
+const craftPhoto = quizPhoto("craft");
+const extremeSportsPhoto = quizPhoto("extreme-sports");
+const farmExperiencePhoto = quizPhoto("farm-experience");
+const shoppingPhoto = quizPhoto("shopping");
+const performancePhoto = quizPhoto("performance");
+const waterPlayPhoto = quizPhoto("water-play");
+const alleyWalkPhoto = quizPhoto("alley-walk");
+const meditationPhoto = quizPhoto("meditation");
+const hotSpringPhoto = quizPhoto("hot-spring");
+const animalPhoto = quizPhoto("animal");
+const amusementPhoto = quizPhoto("amusement");
 
 const SPLASH_DURATION = 600;
 const TRANSITION_DURATION = 900;
@@ -200,6 +203,8 @@ function QuizScreen({ step, selected, onSelect, onLogin, onPrevious, onNext }) {
             <img
               className="quiz-art"
               src={quizImageSets[step][index]}
+              loading="lazy"
+              decoding="async"
               alt={`${option} 선택 이미지`}
             />
             <strong>{option}</strong>
@@ -335,16 +340,11 @@ function App() {
     return () => { window.clearTimeout(transitionTimer); window.clearTimeout(loginTimer); };
   }, []);
 
-  const showLoadingThen = (next) => {
-    setScreen("loading");
-    window.setTimeout(() => setScreen(next), 900);
-  };
-
   if (screen === "splash") return <ScreenFrame><SplashScreen /></ScreenFrame>;
   if (screen === "transition") return <ScreenFrame><LogoTransitionScreen /></ScreenFrame>;
   if (screen === "login") return <ScreenFrame><LoginScreen onContinue={() => setScreen("welcome")} /></ScreenFrame>;
   if (screen === "welcome") return <ScreenFrame><WelcomeScreen onNext={() => setScreen("intro")} /></ScreenFrame>;
-  if (screen === "intro") return <ScreenFrame><IntroScreen key={`intro-${intro}`} index={intro} onNext={() => intro < 2 ? setIntro(intro + 1) : showLoadingThen("quiz")} /></ScreenFrame>;
+  if (screen === "intro") return <ScreenFrame><IntroScreen key={`intro-${intro}`} index={intro} onNext={() => intro < 2 ? setIntro(intro + 1) : setScreen("quiz")} /></ScreenFrame>;
   if (screen === "loading") return <ScreenFrame><LoadingScreen /></ScreenFrame>;
   if (screen === "quiz") return <ScreenFrame><QuizScreen key={`quiz-${quizStep}`} step={quizStep} selected={quizSelections[quizStep]} onSelect={(value) => setQuizSelections((current) => {
     const selectedOptions = current[quizStep] ?? [];
@@ -359,7 +359,7 @@ function App() {
   if (screen === "calendar") return <ScreenFrame><CalendarScreen onNext={(start, end) => { setTripDates({ start, end }); setScreen("calendarConfirm"); }} /></ScreenFrame>;
   if (screen === "calendarConfirm") return <ScreenFrame><CalendarConfirmScreen dates={tripDates} onEdit={() => setScreen("calendar")} onNext={() => setScreen("companion")} /></ScreenFrame>;
   if (screen === "companion") return <ScreenFrame><ChoiceScreen type="companion" onNext={() => setScreen("transport")} /></ScreenFrame>;
-  if (screen === "transport") return <ScreenFrame><ChoiceScreen type="transport" onNext={() => showLoadingThen("complete")} /></ScreenFrame>;
+  if (screen === "transport") return <ScreenFrame><ChoiceScreen type="transport" onNext={() => setScreen("complete")} /></ScreenFrame>;
   return <ScreenFrame><CompleteScreen /></ScreenFrame>;
 }
 
