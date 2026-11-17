@@ -6,6 +6,8 @@ import japanDark from "./assets/japan-dark.png";
 import logoPurple from "./assets/logo-purple.png";
 import logoWhite from "./assets/logo-white.png";
 import travelMakerTitle from "./assets/travel-maker-title.png";
+import googleLogo from "./assets/google-logo.png";
+import roundNextButton from "./assets/round-next-button.png";
 import onboarding01 from "./assets/onboarding-01.png";
 import onboarding02 from "./assets/onboarding-02.png";
 import onboarding03 from "./assets/onboarding-03.png";
@@ -52,7 +54,7 @@ import animalPhoto from "./assets/quiz-animal.png";
 import amusementPhoto from "./assets/quiz-amusement.png";
 
 const SPLASH_DURATION = 600;
-const TRANSITION_DURATION = 700;
+const TRANSITION_DURATION = 900;
 
 const introSlides = [
   "가고 싶은 곳도, 하고 싶은 것도 서로 다른 우리.\n여행 계획부터 고민되셨나요?",
@@ -94,7 +96,7 @@ function ScreenFrame({ children }) {
 }
 
 function RoundNext({ onClick, label = "다음 화면" }) {
-  return <button className="round-next" type="button" onClick={onClick} aria-label={label}>→</button>;
+  return <button className="round-next" type="button" onClick={onClick} aria-label={label}><img src={roundNextButton} alt="" /></button>;
 }
 
 function SplashScreen() {
@@ -122,7 +124,7 @@ function LoginScreen({ onContinue }) {
       </section>
       <img className="japan-landscape" src={japanLight} alt="" />
       <button className="google-login" type="button" onClick={onContinue}>
-        <span className="google-mark" aria-hidden="true">G</span>
+        <img className="google-mark" src={googleLogo} alt="" />
         <span>Google 계정으로 로그인하기</span>
       </button>
     </main>
@@ -180,6 +182,7 @@ function DetailIntroScreen({ onNext }) {
 
 function QuizScreen({ step, selected, onSelect, onLogin, onPrevious, onNext }) {
   const [question, options] = quizQuestions[step];
+  const selectedOptions = selected ?? [];
   return (
     <main className="phone-screen quiz-screen">
       <div className="progress"><span style={{ width: `${((step + 1) / TOTAL_QUIZ_STEPS) * 100}%` }} /></div>
@@ -187,7 +190,13 @@ function QuizScreen({ step, selected, onSelect, onLogin, onPrevious, onNext }) {
       <p className="quiz-help">마음에 드는 사진들을 선택해주세요.</p>
       <div className="quiz-grid">
         {options.map((option, index) => (
-          <button className={selected === index ? "quiz-card selected" : "quiz-card"} type="button" key={option} onClick={() => onSelect(index)}>
+          <button
+            className={selectedOptions.includes(index) ? "quiz-card selected" : "quiz-card"}
+            type="button"
+            key={option}
+            aria-pressed={selectedOptions.includes(index)}
+            onClick={() => onSelect(index)}
+          >
             <img
               className="quiz-art"
               src={quizImageSets[step][index]}
@@ -199,7 +208,7 @@ function QuizScreen({ step, selected, onSelect, onLogin, onPrevious, onNext }) {
       </div>
       <div className="quiz-actions">
         <button type="button" className="secondary-action" onClick={step === 0 ? onLogin : onPrevious}>{step === 0 ? "로그인 화면으로" : "이전으로"}</button>
-        <button type="button" className="primary-action" onClick={onNext} disabled={selected == null}>{step === quizQuestions.length - 1 ? "다음 단계" : "다음 질문"}</button>
+        <button type="button" className="primary-action" onClick={onNext} disabled={selectedOptions.length === 0}>{step === quizQuestions.length - 1 ? "다음 단계" : "다음 질문"}</button>
       </div>
     </main>
   );
@@ -337,7 +346,15 @@ function App() {
   if (screen === "welcome") return <ScreenFrame><WelcomeScreen onNext={() => setScreen("intro")} /></ScreenFrame>;
   if (screen === "intro") return <ScreenFrame><IntroScreen key={`intro-${intro}`} index={intro} onNext={() => intro < 2 ? setIntro(intro + 1) : showLoadingThen("quiz")} /></ScreenFrame>;
   if (screen === "loading") return <ScreenFrame><LoadingScreen /></ScreenFrame>;
-  if (screen === "quiz") return <ScreenFrame><QuizScreen key={`quiz-${quizStep}`} step={quizStep} selected={quizSelections[quizStep]} onSelect={(value) => setQuizSelections({ ...quizSelections, [quizStep]: value })} onLogin={() => { setQuizStep(0); setScreen("login"); }} onPrevious={() => setQuizStep((current) => Math.max(0, current - 1))} onNext={() => quizStep < quizQuestions.length - 1 ? setQuizStep(quizStep + 1) : setScreen("detailIntro")} /></ScreenFrame>;
+  if (screen === "quiz") return <ScreenFrame><QuizScreen key={`quiz-${quizStep}`} step={quizStep} selected={quizSelections[quizStep]} onSelect={(value) => setQuizSelections((current) => {
+    const selectedOptions = current[quizStep] ?? [];
+    return {
+      ...current,
+      [quizStep]: selectedOptions.includes(value)
+        ? selectedOptions.filter((option) => option !== value)
+        : [...selectedOptions, value],
+    };
+  })} onLogin={() => { setQuizStep(0); setScreen("login"); }} onPrevious={() => setQuizStep((current) => Math.max(0, current - 1))} onNext={() => quizStep < quizQuestions.length - 1 ? setQuizStep(quizStep + 1) : setScreen("detailIntro")} /></ScreenFrame>;
   if (screen === "detailIntro") return <ScreenFrame><DetailIntroScreen onNext={() => setScreen("calendar")} /></ScreenFrame>;
   if (screen === "calendar") return <ScreenFrame><CalendarScreen onNext={(start, end) => { setTripDates({ start, end }); setScreen("calendarConfirm"); }} /></ScreenFrame>;
   if (screen === "calendarConfirm") return <ScreenFrame><CalendarConfirmScreen dates={tripDates} onEdit={() => setScreen("calendar")} onNext={() => setScreen("companion")} /></ScreenFrame>;
