@@ -9,7 +9,6 @@ const logoPurple = asset("logo-purple");
 const logoWhite = asset("logo-white");
 const travelMakerTitle = asset("travel-maker-title");
 const googleLogo = asset("google-logo");
-const roundNextButton = asset("round-next-button");
 const onboarding01 = asset("onboarding-01");
 const onboarding02 = asset("onboarding-02");
 const onboarding03 = asset("onboarding-03");
@@ -117,7 +116,7 @@ function ScreenFrame({ children }) {
 }
 
 function RoundNext({ onClick, label = "다음 화면" }) {
-  return <button className="round-next" type="button" onClick={onClick} aria-label={label}><img src={roundNextButton} alt="" /></button>;
+  return <button className="round-next" type="button" onClick={onClick} aria-label={label}><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></button>;
 }
 
 function SplashScreen() {
@@ -301,7 +300,11 @@ function CalendarScreen({ onNext }) {
       <p className="date-range" aria-live="polite">
         {startDate ? `${formatDate(startDate)} — ${endDate ? formatDate(endDate) : "종료일 선택"}` : "여행 시작일과 종료일을 선택해주세요"}
       </p>
-      <button className="wide-action calendar-confirm" type="button" onClick={() => onNext(startDate, endDate)} disabled={!startDate || !endDate}>일정 확인</button>
+      <div className="calendar-confirm-actions">
+        <button className="calendar-confirm" type="button" onClick={() => onNext(startDate, endDate)} disabled={!startDate || !endDate}>
+          일정 확정하기
+        </button>
+      </div>
     </main>
   );
 }
@@ -373,9 +376,6 @@ function TempoScreen({ onNext }) {
       <img className="tempo-icon" src={tempoIcon} alt="여행 템포를 나타내는 메트로놈" />
       <h1>여행은 어떤 템포로<br />즐기고 싶으신가요?</h1>
       <div className="tempo-picker">
-        <div className="tempo-track" aria-hidden="true">
-          <span className="tempo-track-fill" style={{ width: `${(tempo / (options.length - 1)) * 100}%` }} />
-        </div>
         <div className="tempo-options" role="radiogroup" aria-label="여행 일정 템포">
           {options.map((option, index) => (
             <button
@@ -401,8 +401,7 @@ function CompleteScreen({ displayName, onRetry, onCreate }) {
   return (
     <main className="phone-screen complete-screen">
       <div className="analysis-complete-badge" aria-hidden="true">
-        <span className="analysis-check">✓</span>
-        <span className="analysis-badge-text">취향 분석 완료</span>
+        <span className="analysis-complete-badge-content"><svg width="25" height="25" viewBox="0 0 25 25" aria-hidden="true"><circle cx="12.5" cy="12.5" r="12.5" fill="currentColor" /><path d="m6 13 4 4 8-8" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>취향 분석 완료</span>
       </div>
       <h1 className="complete-message">{displayName}님의 취향 조사가<br />완료 되었어요!</h1>
       <div className="complete-actions">
@@ -440,9 +439,11 @@ function InviteScreen({ onSend }) {
             </div>
           ))}
         </div>
-        <button className="add-companion" type="button" onClick={addCompanion} disabled={emails.length >= 8}>다른 동행인 추가하기</button>
       </div>
-      <button className="wide-action invite-submit" type="button" onClick={() => onSend(validEmails)}>초대 보내기</button>
+      <div className="calendar-confirm-actions">
+        <button className="calendar-edit" type="button" onClick={addCompanion} disabled={emails.length >= 8}>다른 동행인 추가하기</button>
+        <button className="calendar-next" type="button" onClick={() => onSend(validEmails)}>초대 보내기</button>
+      </div>
     </main>
   );
 }
@@ -471,8 +472,8 @@ function InviteSentScreen({ displayName, dates, onDecline, onAccept }) {
         </div>
       </div>
       <div className="invite-response-actions">
-        <button type="button" className="invite-decline" onClick={onDecline}>거절하기</button>
-        <button type="button" className="invite-accept" onClick={onAccept}>수락하기</button>
+        <button type="button" className="secondary-action" onClick={onDecline}>거절하기</button>
+        <button type="button" className="primary-action" onClick={onAccept}>수락하기</button>
       </div>
     </main>
   );
@@ -544,7 +545,7 @@ function AiScheduleLoadingScreen({ onComplete }) {
 
   return (
     <main className="phone-screen ai-loading-screen" aria-live="polite">
-      <img src={loadingIcon} alt="여행 일정을 만드는 지도" />
+      <img src={loadingIcon} width="163" height="162" alt="여행 일정을 만드는 지도" />
       <div className="ai-loading-dots" aria-hidden="true">
         {[0, 1, 2].map((dot) => <i className={dot === stage ? "active" : ""} key={dot} />)}
       </div>
@@ -575,38 +576,56 @@ const defaultRouteMap = {
   meetingPoint: { x: 46, y: 86, label: "다시 만나는 장소" },
 };
 
-function RouteMapScreen({ dayIndex, date, mapData = defaultRouteMap, onBack }) {
+function ScheduleDetailHeader({ dayIndex, date, onBack }) {
   const dateLabel = date ? `${date.getMonth() + 1}월 ${date.getDate()}일` : "11월 3일";
   return (
-    <main className="phone-screen route-map-screen">
+    <>
       <header className="place-detail-header">
-        <button type="button" onClick={onBack} aria-label="DAY 일정으로 돌아가기">‹</button>
+        <button type="button" onClick={onBack} aria-label="DAY 일정으로 돌아가기"><svg width="9" height="17" viewBox="0 0 9 17" fill="none" aria-hidden="true"><path d="M8 1 1 8.5 8 16" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
         <h1>일정 상세</h1>
       </header>
-      <p className="place-day-meta"><strong>Day {dayIndex + 1}</strong><span />{dateLabel} · 도쿄</p>
+      <p className="place-day-meta"><strong>Day {dayIndex + 1}</strong><span aria-hidden="true" />{dateLabel} · 도쿄</p>
+    </>
+  );
+}
+
+function RouteMapScreen({ dayIndex, date, mapData = defaultRouteMap, onBack }) {
+  const mapImage = mapData.imageUrl ?? (mapData === defaultRouteMap ? asset("route-map-photo") : null);
+  return (
+    <main className="phone-screen route-map-screen">
+      <ScheduleDetailHeader dayIndex={dayIndex} date={date} onBack={onBack} />
       <div className="route-map-canvas">
-        <svg className="mock-map-background" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <rect width="100" height="100" fill="#f4f3ef" />
-          <path d="M62 -5 C55 18 58 40 67 58 C75 75 69 91 63 105 L79 105 C85 83 88 69 80 53 C70 34 69 13 76 -5 Z" fill="#a9def0" />
-          <g fill="#cceabf"><rect x="2" y="8" width="17" height="12" /><rect x="75" y="5" width="18" height="17" /><rect x="76" y="62" width="20" height="17" /><rect x="3" y="79" width="23" height="16" /></g>
-          <g stroke="#fff" strokeWidth="1.4" fill="none" opacity=".95">
-            <path d="M0 12 L58 12 M0 26 L60 27 M0 42 L62 43 M0 61 L64 61 M0 78 L70 78 M8 0 L5 100 M22 0 L19 100 M38 0 L35 100 M52 0 L49 100 M88 0 L91 100" />
-            <path d="M0 34 L55 5 M0 69 L62 35 M20 100 L63 72 M74 95 L100 75" />
-          </g>
-          <g fill="none" stroke="#a064dd" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
-            {mapData.routes.map((route) => <polyline key={route.id} points={route.points} strokeDasharray={route.type === "dashed" ? "3 3" : undefined} />)}
-          </g>
-        </svg>
-        {mapData.markers.map((marker) => (
-          <div className="route-map-marker" style={{ left: `${marker.x}%`, top: `${marker.y}%` }} key={marker.id}>
-            <span />
-            <b>{marker.label}</b>
-          </div>
-        ))}
-        <span className="route-meeting-point" style={{ left: `${mapData.meetingPoint.x}%`, top: `${mapData.meetingPoint.y}%` }} aria-label={mapData.meetingPoint.label} />
+        {mapImage ? (
+          <img className="route-map-image" src={mapImage} alt="일정 장소와 동행자 경로 지도" />
+        ) : (
+          <>
+            <svg className="mock-map-background" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <rect width="100" height="100" fill="#f4f3ef" />
+              <path d="M62 -5 C55 18 58 40 67 58 C75 75 69 91 63 105 L79 105 C85 83 88 69 80 53 C70 34 69 13 76 -5 Z" fill="#a9def0" />
+              <g fill="#cceabf"><rect x="2" y="8" width="17" height="12" /><rect x="75" y="5" width="18" height="17" /><rect x="76" y="62" width="20" height="17" /><rect x="3" y="79" width="23" height="16" /></g>
+              <g stroke="#fff" strokeWidth="1.4" fill="none" opacity=".95">
+                <path d="M0 12 L58 12 M0 26 L60 27 M0 42 L62 43 M0 61 L64 61 M0 78 L70 78 M8 0 L5 100 M22 0 L19 100 M38 0 L35 100 M52 0 L49 100 M88 0 L91 100" />
+                <path d="M0 34 L55 5 M0 69 L62 35 M20 100 L63 72 M74 95 L100 75" />
+              </g>
+              <g fill="none" stroke="#a064dd" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
+                {mapData.routes.map((route) => <polyline key={route.id} points={route.points} strokeDasharray={route.type === "dashed" ? "3 3" : undefined} />)}
+              </g>
+            </svg>
+            {mapData.markers.map((marker) => {
+              const isMeetingPoint = marker.x === mapData.meetingPoint.x && marker.y === mapData.meetingPoint.y;
+              return (
+                <div className={isMeetingPoint ? "route-map-marker at-meeting-point" : "route-map-marker"} style={{ left: `${marker.x}%`, top: `${marker.y}%` }} key={marker.id}>
+                  {!isMeetingPoint && <span />}
+                  <b>{marker.label}</b>
+                </div>
+              );
+            })}
+            <span className="route-meeting-point" style={{ left: `${mapData.meetingPoint.x}%`, top: `${mapData.meetingPoint.y}%` }} aria-label={mapData.meetingPoint.label} />
+          </>
+        )}
         <div className="route-map-controls" aria-hidden="true"><span>＋</span><span>−</span><span>↙</span></div>
       </div>
-      <div className="route-map-legend">
+      <div className="route-map-legend" style={{ backgroundImage: `url("${asset("route-map-toolbar")}")` }}>
         {mapData.routes.map((route) => <p key={route.id}><i className={route.type} /><span>{route.label}</span></p>)}
         <p><i className="meeting" /><span>{mapData.meetingPoint.label}</span></p>
       </div>
@@ -615,32 +634,18 @@ function RouteMapScreen({ dayIndex, date, mapData = defaultRouteMap, onBack }) {
 }
 
 function PlaceDetailScreen({ place, dayIndex, date, nextEvent, onBack, onMap }) {
-  const dateLabel = date ? `${date.getMonth() + 1}월 ${date.getDate()}일` : "11월 3일";
   return (
     <main className="phone-screen place-detail-screen">
-      <header className="place-detail-header">
-        <button type="button" onClick={onBack} aria-label="DAY 일정으로 돌아가기">‹</button>
-        <h1>일정 상세</h1>
-      </header>
-      <p className="place-day-meta"><strong>Day {dayIndex + 1}</strong><span />{dateLabel} · 도쿄</p>
+      <ScheduleDetailHeader dayIndex={dayIndex} date={date} onBack={onBack} />
       <h2>{place.title}</h2>
       <img className="place-detail-image" src={place.image ?? heritagePhoto} alt={`${place.title} 풍경`} />
       <div className="place-visit-info">
         <p>
-          <svg className="place-info-icon" viewBox="0 0 32 32" aria-hidden="true">
-            <path d="M16 1.5C8.6 1.5 2.6 7.2 2.6 14.3c0 8.9 10.2 15.3 12.6 16.6.5.3 1.1.3 1.6 0 2.4-1.3 12.6-7.7 12.6-16.6C29.4 7.2 23.4 1.5 16 1.5Z" fill="#8819df" stroke="#3f0874" strokeWidth="1.2" />
-            <circle cx="16" cy="14" r="9.2" fill="#fff" stroke="#3f0874" strokeWidth="1.2" />
-            <path d="M16 8.1v6.2l4.4 2.5" fill="none" stroke="#8819df" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
+          <img className="place-info-icon" src={asset("place-visit-time")} width="23" height="28" alt="" />
           <b>방문시간</b><strong>{place.time}</strong>
         </p>
         <p>
-          <svg className="place-info-icon people-detail-icon" viewBox="0 0 34 27" aria-hidden="true">
-            <circle cx="11" cy="7" r="5.2" fill="#fff" stroke="#5d0aa2" strokeWidth="1.8" />
-            <circle cx="23" cy="7" r="5.2" fill="#fff" stroke="#5d0aa2" strokeWidth="1.8" />
-            <path d="M1.5 24.8v-3.2c0-5.1 4.1-9.2 9.2-9.2h.6c5 0 9.1 4.1 9.1 9.2v3.2H1.5Z" fill="#fff" stroke="#5d0aa2" strokeWidth="1.8" strokeLinejoin="round" />
-            <path d="M13.7 24.8v-3.2c0-5.1 4.1-9.2 9.1-9.2h.6c5.1 0 9.2 4.1 9.2 9.2v3.2H13.7Z" fill="#fff" stroke="#5d0aa2" strokeWidth="1.8" strokeLinejoin="round" />
-          </svg>
+          <img className="place-info-icon" src={asset("place-companions")} width="30" height="23" alt="" />
           <b>함께하는 사람</b><strong>{place.companions ?? "나 · 동행자 1 · 동행자 2"}</strong>
         </p>
       </div>
@@ -879,9 +884,9 @@ function DayDetailScreen({ days, dayIndex, startDate, onBack, onDaysChange }) {
     <main className="phone-screen day-detail-screen">
       <div className="day-detail-scroll">
         <header className="day-detail-header">
-          <button type="button" className="day-back-button" onClick={onBack} aria-label="일정 목록으로 돌아가기">‹</button>
+          <button type="button" className="day-back-button" onClick={onBack} aria-label="일정 목록으로 돌아가기"><img src={asset("day-detail-back")} width="11" height="21" alt="" /></button>
           <h1>Day {dayIndex + 1}</h1>
-          <button type="button" className="day-edit-button" onClick={() => setShowEditor(true)} aria-label="일정 수정">✎</button>
+          <button type="button" className="day-edit-button" onClick={() => setShowEditor(true)} aria-label="일정 수정"><img src={asset("day-detail-edit")} width="34" height="34" alt="" /></button>
         </header>
         <div className="day-timeline" style={{ "--timeline-line-height": `${522 + Math.max(0, day.schedule.length - 5) * 78}px` }}>
           {day.schedule.map((event, eventIndex) => (
