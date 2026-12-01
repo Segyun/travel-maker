@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import "./App.css";
+import TripHome from "./TripHome";
 import { generateAiItinerary } from "./services/aiItinerary";
 
 const asset = (name) => `${import.meta.env.BASE_URL}assets/${name}.png`;
@@ -545,10 +546,7 @@ function AiScheduleLoadingScreen({ onComplete }) {
 
   return (
     <main className="phone-screen ai-loading-screen" aria-live="polite">
-      <img src={loadingIcon} width="163" height="162" alt="여행 일정을 만드는 지도" />
-      <div className="ai-loading-dots" aria-hidden="true">
-        {[0, 1, 2].map((dot) => <i className={dot === stage ? "active" : ""} key={dot} />)}
-      </div>
+      <img src={asset("ai-schedule-loading")} width="163" height="193" alt="" />
       <h1 key={stage}>{aiLoadingSteps[stage]}</h1>
     </main>
   );
@@ -913,7 +911,7 @@ function DayDetailScreen({ days, dayIndex, startDate, onBack, onDaysChange }) {
   );
 }
 
-function ItineraryResultScreen({ dates, participantCount, itinerary }) {
+function ItineraryResultScreen({ dates, participantCount, itinerary, onStart }) {
   const [filter, setFilter] = useState("common");
   const [selectedDay, setSelectedDay] = useState(null);
   const filters = [
@@ -976,13 +974,14 @@ function ItineraryResultScreen({ dates, participantCount, itinerary }) {
           </button>
         ))}
       </div>
-      <button className="wide-action result-start-button" type="button">여행 시작하기</button>
+      <button className="wide-action result-start-button" type="button" onClick={() => onStart(days)}>여행 시작하기</button>
     </main>
   );
 }
 
-function App({ currentUser = null, participants = null, itinerary = null }) {
-  const [screen, setScreen] = useState("splash");
+function OnboardingApp({ currentUser = null, participants = null, itinerary = null, initialScreen = "splash" }) {
+  const [screen, setScreen] = useState(initialScreen);
+  const [confirmedDays, setConfirmedDays] = useState(null);
   const [intro, setIntro] = useState(0);
   const [quizStep, setQuizStep] = useState(0);
   const [quizSelections, setQuizSelections] = useState({});
@@ -998,10 +997,11 @@ function App({ currentUser = null, participants = null, itinerary = null }) {
   ];
 
   useEffect(() => {
+    if (initialScreen !== "splash") return undefined;
     const transitionTimer = window.setTimeout(() => setScreen("transition"), SPLASH_DURATION);
     const loginTimer = window.setTimeout(() => setScreen("login"), SPLASH_DURATION + TRANSITION_DURATION);
     return () => { window.clearTimeout(transitionTimer); window.clearTimeout(loginTimer); };
-  }, []);
+  }, [initialScreen]);
 
   useEffect(() => {
     if (screen !== "waiting" || participants || demoCompletedCount >= invitedEmails.length) return undefined;
@@ -1051,11 +1051,32 @@ function App({ currentUser = null, participants = null, itinerary = null }) {
   if (screen === "invite") return <ScreenFrame><InviteScreen onSend={(emails) => { setInvitedEmails(emails); setDemoCompletedCount(0); setScreen("inviteSent"); }} /></ScreenFrame>;
   if (screen === "waiting") return <ScreenFrame><CompanionWaitingScreen participants={waitingParticipants} onAllComplete={startAiGeneration} /></ScreenFrame>;
   if (screen === "aiScheduleLoading") return <ScreenFrame><AiScheduleLoadingScreen onComplete={() => { if (generatedItinerary || itineraryError) setScreen("itineraryResult"); }} /></ScreenFrame>;
+  if (screen === "trip") return <TripHome days={confirmedDays} date={tripDates?.start} endDate={tripDates?.end} companions={waitingParticipants} profileName={currentUser ? displayName : undefined} profilePhoto={currentUser?.picture} onLogout={() => window.location.assign(import.meta.env.BASE_URL)} onRetake={() => { setQuizStep(0); setQuizSelections({}); setScreen("quiz"); }} onInvite={() => setScreen("invite")} renderSchedule={({ dayIndex, onBack }) => (
+    <ScreenFrame><DayDetailScreen days={confirmedDays} dayIndex={dayIndex} startDate={tripDates?.start} onBack={onBack} onDaysChange={setConfirmedDays} /></ScreenFrame>
+  )} />;
   if (screen === "itineraryResult") return <ScreenFrame>{itineraryError
     ? <LoadingScreen message={itineraryError} />
-    : <ItineraryResultScreen dates={tripDates} participantCount={waitingParticipants.length} itinerary={generatedItinerary} />}</ScreenFrame>;
+    : <ItineraryResultScreen dates={tripDates} participantCount={waitingParticipants.length} itinerary={generatedItinerary} onStart={(days) => { setConfirmedDays(days); setScreen("trip"); }} />}</ScreenFrame>;
   if (screen === "inviteSent") return <ScreenFrame><InviteSentScreen displayName={displayName} dates={tripDates} onDecline={() => setScreen("invite")} onAccept={() => setScreen("waiting")} /></ScreenFrame>;
   return <ScreenFrame><CompleteScreen displayName={displayName} onRetry={() => setScreen("quiz")} onCreate={() => setScreen("loading")} /></ScreenFrame>;
 }
 
-export default App;
+function TripDemo({ navigate }) {
+  const [days, setDays] = useState(() => [1, 2, 3].map((id) => ({
+    id,
+    title: "프로그램명",
+    schedule: defaultDaySchedule,
+  })));
+
+  return <TripHome scheduleDays={days} onLogout={() => navigate()} onRetake={() => navigate("quiz")} onInvite={() => navigate("invite")} renderSchedule={({ dayIndex, onBack }) => (
+    <ScreenFrame><DayDetailScreen days={days} dayIndex={dayIndex} onBack={onBack} onDaysChange={setDays} /></ScreenFrame>
+  )} />;
+}
+
+export default function App(props) {
+  const screen = new URLSearchParams(window.location.search).get("screen");
+  const navigate = (next) => window.location.assign(`${import.meta.env.BASE_URL}${next ? `?screen=${next}` : ""}`);
+  if (screen === "trip") return <TripDemo navigate={navigate} />;
+  const initialScreen = screen === "quiz" || screen === "invite" ? screen : "splash";
+  return <OnboardingApp {...props} initialScreen={initialScreen} />;
+}

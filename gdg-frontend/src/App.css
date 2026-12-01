@@ -457,11 +457,9 @@
 .participant-status-icon.complete { color: white; background: #a064dd; transform: rotate(0); }
 .ai-loading-screen,
 .ai-complete-screen { color: #a064dd; background: var(--white); text-align: center; }
-.ai-loading-screen > img { position: absolute; top: 298px; right: 0; left: 0; display: block; width: 163px; max-width: 100%; height: auto; margin-inline: auto; }
-.ai-loading-dots { position: absolute; top: 483px; left: 50%; display: flex; gap: 12px; transform: translateX(-50%); }
-.ai-loading-dots i { width: 8px; height: 8px; border-radius: 50%; background: #ddc7ef; transition: background 240ms ease, transform 240ms ease; }
-.ai-loading-dots i.active { background: #a064dd; transform: scale(1.08); }
-.ai-loading-screen h1 { position: absolute; top: 563px; left: 0; width: 100%; margin: 0; font-size: 27px; font-weight: 700; line-height: 40px; letter-spacing: -.7px; animation: ai-step-in .45s ease both; }
+.ai-loading-screen { --artwork-top: clamp(16px, 35%, calc(100% - 265px)); background: #fcfcfc; }
+.ai-loading-screen > img { position: absolute; top: var(--artwork-top); inset-inline: 0; display: block; width: 163px; max-width: 100%; height: auto; margin-inline: auto; }
+.ai-loading-screen h1 { position: absolute; top: min(calc(var(--artwork-top) + 265px), calc(100% - 64px)); left: 0; width: 100%; margin: 0; font-size: 27px; font-weight: 700; line-height: 40px; letter-spacing: -.7px; animation: ai-step-in .45s ease both; }
 .ai-complete-check { position: absolute; top: 298px; left: 50%; width: 160px; height: 160px; transform: translateX(-50%); animation: ai-complete-pop .55s cubic-bezier(.2, .9, .3, 1.2) both; }
 .ai-complete-circle { position: absolute; inset: 0; width: 160px; height: 160px; object-fit: contain; }
 .ai-complete-mark { position: absolute; top: 50%; left: 50%; width: 68px; height: 68px; object-fit: contain; transform: translate(-50%, -50%); }
