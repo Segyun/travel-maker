@@ -140,3 +140,15 @@
 .trip-past-card p { margin: 15px 0 0; color: #777281; font-size: 13px; }
 .trip-past-card button { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-top: 14px; padding: 0 6px 0 0; color: #a35de4; background: transparent; font-size: 14px; font-weight: 700; text-align: left; }
 .trip-past-card button svg { color: #888292; }
+.trip-invite-banner { display: flex; align-items: center; justify-content: space-between; width: 100%; margin-top: 16px; padding: 12px 16px; border-radius: 14px; background: #f1e5fb; color: #7e37c2; font-size: 13px; font-weight: 700; text-align: left; }
+.trip-invite-banner svg { width: 8px; height: 13px; color: #888292; }
+.trip-companion-avatar { width: 32px; height: 32px; flex: 0 0 32px; border-radius: 50%; object-fit: cover; }
+.trip-secondary-travel { margin-top: 8px; }
+.trip-plan-empty { padding: 28px 12px; text-align: center; color: #777281; font-size: 13px; }
+.trip-past-list { display: grid; gap: 12px; }
+.trip-past-empty { color: #777281; font-size: 14px; }
+.trip-past-day { margin-top: 16px; padding: 14px 16px; border-radius: 14px; background: #f2f1f4; }
+.trip-past-day h3 { margin: 0 0 10px; font-size: 15px; color: #7e37c2; }
+.trip-past-day ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.trip-past-day li { display: flex; gap: 10px; align-items: center; font-size: 13px; }
+.trip-past-day time { color: #8c52c8; font-weight: 700; }
